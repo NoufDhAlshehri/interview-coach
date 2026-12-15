@@ -2,7 +2,7 @@
 
 **Practice job interviews out loud and get a hiring manager's feedback on every answer.**
 
-**Live demo:** [nouf-interview-coach.streamlit.app](https://nouf-interview-coach.streamlit.app) <!-- replace with your real link after deploying -->
+**Live demo:** [nouf-interview-coach.streamlit.app]([https://nouf-interview-coach.streamlit.app)](https://nouf-interview-coach.streamlit.app/) <!-- replace with your real link after deploying -->
 
 Interview Coach is an AI agent that runs a realistic mock interview for the role you choose. It asks one question at a time, listens to your spoken answer, and marks it up like an interviewer with a red pen: a score, what worked, what to improve, a STAR check, and your filler words circled. At the end you get a full report and a hiring verdict.
 
