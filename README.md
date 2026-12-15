@@ -8,11 +8,11 @@ Interview Coach is an AI agent that runs a realistic mock interview for the role
 
 مدرب مقابلات بالذكاء الاصطناعي: تختارين الوظيفة، يسألك سؤال سؤال، تجاوبين بصوتك، ويصحح إجابتك مثل مقابِل حقيقي بالقلم الأحمر. درجة، ونقاط قوة، ووش تحسنين، وكلمات الحشو محوّطة، وتقرير كامل بالنهاية.
 
-![Feedback screen](screenshots/feedback.png)
+![Feedback screen](feedback.png)
 
 | Home | On mobile | Final report |
 |---|---|---|
-| ![](screenshots/home.png) | ![](screenshots/feedback-mobile.png) | ![](screenshots/report-mobile.png) |
+| ![](home.png) | ![](feedback-mobile.png) | ![](report-mobile.png) |
 
 ## What it does
 
