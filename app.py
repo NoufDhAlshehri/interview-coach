@@ -21,6 +21,7 @@ from google.genai import types
 HISTORY_FILE = Path(__file__).parent / "history.json"
 DEFAULT_MODEL = "gemini-3.6-flash"
 PUBLIC_MAX_INTERVIEWS = 3  # per visitor session, protects the shared free quota
+REPO_URL = "https://github.com/NoufDhAlshehri/interview-coach"
  
 # ------------------------------------------------------------------ copy ---
 TEXT = {
@@ -82,6 +83,30 @@ TEXT = {
         "how": ["اكتبي الوظيفة ونوع المقابلة", "جاوبي على كل سؤال بصوتك", "خذي تقييم كل إجابة وتقرير بالنهاية"],
         "before_title": "قبل ما تجاوبين",
         "before_tips": ["خذي نفس، وفكري بمثال حقيقي من خبرتك", "رتبي كلامك: الموقف، المهمة، تصرفك، والنتيجة", "حطي رقم أو نتيجة واضحة إذا تقدرين", "دقيقة إلى دقيقتين تكفي"],
+        "remaining": "باقي لك {r} من {n} مقابلات تجريبية بهالزيارة.",
+        "pg_limit_stamp": "اكتملت",
+        "pg_limit_title": "خلصتي مقابلاتك التجريبية",
+        "pg_limit_body": "كل زائر له {n} مقابلات عشان يكفي التطبيق الجميع. اللي سويتيه هو تدريب حقيقي، والحين وقت تطبقين الملاحظات.",
+        "pg_limit_next": ["ارجعي لتقريرك من تبويب «تقدمي» واقري النصايح مرة ثانية", "جربي تجاوبين نفس الأسئلة بصوت عالي بدون التطبيق", "ارجعي بكرة لمقابلات جديدة"],
+        "pg_limit_side": "حصيلتك اليوم",
+        "pg_limit_own": "تبين تتدربين بدون حد؟ شغلي نسختك الخاصة مجانًا بمفتاحك",
+        "pg_limit_own_link": "طريقة التشغيل على GitHub",
+        "pg_busy_stamp": "استراحة",
+        "pg_busy_title": "المقابِل في استراحة قصيرة",
+        "pg_busy_body": "التطبيق وصل لحد الاستخدام المجاني لهالفترة من كثر المتدربين. مقابلتك وإجاباتك محفوظة بهالجلسة، ما ضاع شي.",
+        "pg_busy_next": ["انتظري دقيقة وجربي مرة ثانية", "إذا تكرر، ارجعي بعد ساعة أو بكرة"],
+        "pg_busy_retry": "جربي مرة ثانية",
+        "pg_busy_side": "لين يرجع المقابِل",
+        "pg_busy_tips": ["جهزي قصة عن مشكلة حليتيها، ورتبيها: الموقف، المهمة، تصرفك، النتيجة", "اختاري رقم واحد يبين أثر شغلك، مثل نسبة أو وقت وفرتيه", "جهزي سؤالين تسألينهم المقابِل بالنهاية"],
+        "pg_broken_stamp": "صيانة",
+        "pg_broken_title": "نرتب الأوراق ونرجع",
+        "pg_broken_body": "صار خلل من جهة التطبيق، مو منك. مقابلتك محفوظة بهالجلسة.",
+        "pg_broken_next": ["جربي بعد شوي", "لو استمر، ارجعي بكرة"],
+        "pg_details": "تفاصيل تقنية",
+        "slip_audio_title": "ما وضحت الإجابة",
+        "slip_audio_body": "التسجيل قصير أو فيه ضجة. قربي من المايك، وسجلي إجابتك مرة ثانية.",
+        "slip_net_title": "انقطع الاتصال",
+        "slip_net_body": "ما وصل طلبك للمقابِل. تأكدي من الإنترنت واضغطي الزر مرة ثانية.",
         "tab_mock": "المقابلة",
         "tab_history": "تقدمي",
         "no_history": "ما فيه مقابلات للحين. خلصي أول مقابلة وبتشوفين تقدمك هنا.",
@@ -151,6 +176,30 @@ TEXT = {
         "how": ["Enter the role and interview type", "Answer each question out loud", "Get feedback on every answer and a final report"],
         "before_title": "Before you answer",
         "before_tips": ["Take a breath and think of a real example", "Structure it: situation, task, action, result", "Add a number or a clear outcome if you can", "One to two minutes is enough"],
+        "remaining": "{r} of {n} trial interviews left on this visit.",
+        "pg_limit_stamp": "Complete",
+        "pg_limit_title": "You've used your practice interviews",
+        "pg_limit_body": "Each visitor gets {n} interviews so the app stays available for everyone. What you did was real practice, and now it's time to apply the feedback.",
+        "pg_limit_next": ["Reread your report and tips in the Progress tab", "Answer the same questions out loud without the app", "Come back tomorrow for new interviews"],
+        "pg_limit_side": "Your session so far",
+        "pg_limit_own": "Want unlimited practice? Run your own copy for free with your own key",
+        "pg_limit_own_link": "How to run it, on GitHub",
+        "pg_busy_stamp": "Break",
+        "pg_busy_title": "The interviewer is on a short break",
+        "pg_busy_body": "The app has reached its free usage limit for now because many people are practicing. Your interview and answers are saved in this session.",
+        "pg_busy_next": ["Wait a minute and try again", "If it keeps happening, come back in an hour or tomorrow"],
+        "pg_busy_retry": "Try again",
+        "pg_busy_side": "While you wait",
+        "pg_busy_tips": ["Prepare a story about a problem you solved: situation, task, action, result", "Pick one number that shows your impact, like a percentage or time saved", "Prepare two questions to ask the interviewer at the end"],
+        "pg_broken_stamp": "Fixing",
+        "pg_broken_title": "We're sorting the papers",
+        "pg_broken_body": "Something went wrong on the app's side, not yours. Your interview is saved in this session.",
+        "pg_broken_next": ["Try again in a few minutes", "If it continues, come back tomorrow"],
+        "pg_details": "Technical details",
+        "slip_audio_title": "Your answer wasn't clear",
+        "slip_audio_body": "The recording was too short or noisy. Move closer to the mic and record your answer again.",
+        "slip_net_title": "Connection lost",
+        "slip_net_body": "Your request didn't reach the interviewer. Check your internet and press the button again.",
         "tab_mock": "Interview",
         "tab_history": "Progress",
         "no_history": "No interviews yet. Finish your first one and your progress shows up here.",
@@ -427,6 +476,21 @@ h1,h2,h3,h4,p,li,label{color:var(--ink);}
 .stTabs [data-baseweb="tab-list"]{gap:20px; background:transparent;}
 .stTabs [aria-selected="true"]{color:var(--ink) !important; font-weight:800;}
 .stTabs [data-baseweb="tab-highlight"]{background:var(--pen); height:3px;}
+ 
+/* full-page states and slips */
+.state{padding:clamp(8px,2vw,24px) 0;}
+.bigstamp{display:inline-block; border:5px double var(--pen); color:var(--pen); border-radius:10px; padding:8px 26px;
+  font-weight:800; font-size:clamp(1.6rem,6vw,2.6rem); transform:rotate(-7deg); margin:8px 0 26px; background:rgba(255,255,255,.35);}
+.state h1{font-family:var(--hand) !important; color:var(--pen); font-weight:700; font-size:clamp(2rem,6vw,3.2rem); line-height:1.4; margin:0 0 .4rem;}
+.state p{font-size:clamp(1rem,2.4vw,1.12rem); line-height:2; color:var(--ink); max-width:52ch; margin:0 0 .8rem;}
+.side{background:var(--sheet); border:2px solid var(--ink); border-radius:6px; padding:clamp(16px,3vw,24px); box-shadow:6px 6px 0 rgba(29,58,143,.12);}
+.side .sec{margin-top:0;}
+.side a{color:var(--pen); font-weight:700;}
+.slip{position:relative; background:var(--sheet); border:2px solid var(--pen); border-radius:4px; padding:16px 18px 12px; margin:14px 0;
+  transform:rotate(-.6deg); box-shadow:4px 4px 0 rgba(200,16,46,.12);}
+.slip:before{content:""; position:absolute; top:-11px; inset-inline-start:24px; width:84px; height:20px; background:rgba(214,206,170,.75); transform:rotate(-4deg);}
+.slip b{display:block; font-family:var(--hand) !important; color:var(--pen); font-size:1.35rem; margin-bottom:2px;}
+.slip span{color:var(--ink); line-height:1.9;}
 @media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important;}}
 </style>
 """
@@ -478,6 +542,66 @@ def show_feedback(t, fb) -> None:
         st.write(fb["better_answer"])
  
  
+def classify_error(e: Exception, during_answer: bool = False) -> str:
+    """Map an exception to a user-facing state."""
+    msg = f"{type(e).__name__} {e}".lower()
+    if any(k in msg for k in ("429", "resource_exhausted", "quota", "rate limit", "503", "overloaded", "unavailable")):
+        return "busy"
+    if any(k in msg for k in ("api key", "api_key", "permission_denied", "403", "401", "404", "not found", "invalid argument")):
+        return "audio" if during_answer and "audio" in msg else "broken"
+    if during_answer and ("json" in msg or "audio" in msg or "empty" in msg):
+        return "audio"
+    if any(k in msg for k in ("connect", "timeout", "network", "ssl")):
+        return "net"
+    return "broken"
+ 
+ 
+def handle_error(e: Exception, t, during_answer: bool = False) -> None:
+    kind = classify_error(e, during_answer)
+    if kind in ("busy", "broken"):
+        ss = st.session_state
+        ss.problem, ss.problem_detail = kind, f"{type(e).__name__}: {e}"
+        st.rerun()
+    put(f'<div class="slip"><b>{esc(t["slip_" + kind + "_title"])}</b><span>{esc(t["slip_" + kind + "_body"])}</span></div>')
+    if not PUBLIC:
+        with st.expander(t["pg_details"]):
+            st.code(f"{type(e).__name__}: {e}")
+ 
+ 
+def state_page(t, kind: str) -> None:
+    """A full page for limit / busy / broken states."""
+    ss = st.session_state
+    left, right = st.columns([1.15, 1], gap="large")
+    body = t[f"pg_{kind}_body"].format(n=PUBLIC_MAX_INTERVIEWS)
+    steps = "".join(f"<li>{esc(x)}</li>" for x in t[f"pg_{kind}_next"])
+    with left:
+        put(f'<div class="state"><div class="bigstamp">{esc(t[f"pg_{kind}_stamp"])}</div>'
+            f'<h1>{esc(t[f"pg_{kind}_title"])}</h1><p>{esc(body)}</p><ol class="howto">{steps}</ol></div>')
+        if kind in ("busy", "broken"):
+            if st.button(t["pg_busy_retry"], type="primary", use_container_width=True):
+                ss.problem = None
+                st.rerun()
+            if not PUBLIC and ss.get("problem_detail"):
+                with st.expander(t["pg_details"]):
+                    st.code(ss.problem_detail)
+    with right:
+        if kind == "limit":
+            hist = load_history()
+            scores = [h["report"]["overall_score"] for h in hist]
+            stats = ""
+            if scores:
+                stats = ('<div class="stats">'
+                         f'<div><b>{len(scores)}</b><span>{esc(t["done"])}</span></div>'
+                         f'<div><b>{max(scores)}/10</b><span>{esc(t["best"])}</span></div>'
+                         f'<div><b>{sum(scores) / len(scores):.1f}</b><span>{esc(t["avg"])}</span></div></div>')
+            put(f'<div class="side"><div class="sec">{esc(t["pg_limit_side"])}</div>{stats}'
+                f'<p class="small">{esc(t["pg_limit_own"])}</p>'
+                f'<a href="{REPO_URL}" target="_blank">{esc(t["pg_limit_own_link"])}</a></div>')
+        else:
+            tips = "".join(f"<li>{esc(x)}</li>" for x in t["pg_busy_tips"])
+            put(f'<div class="side"><div class="sec">{esc(t["pg_busy_side"])}</div><ol class="howto">{tips}</ol></div>')
+ 
+ 
 def question_card(t, q, i, n) -> None:
     boxes = "".join(
         f'<span class="{"now" if k == i else ""} {"tick" if k < i else ""}"></span>' for k in range(n)
@@ -495,7 +619,8 @@ st.set_page_config(page_title="Interview Coach", layout="wide", initial_sidebar_
  
 ss = st.session_state
 for k, v in {"questions": [], "idx": 0, "answers": [], "report": None,
-             "session_id": None, "interview_lang": None, "count_started": 0}.items():
+             "session_id": None, "interview_lang": None, "count_started": 0,
+             "problem": None, "problem_detail": ""}.items():
     ss.setdefault(k, v)
  
 lang_choice = st.radio("Language", ["العربية", "English"], horizontal=True, label_visibility="collapsed")
@@ -509,8 +634,14 @@ put(f'<div class="sheet-head" dir="{t["dir"]}"><b>{esc(t["brand"])}</b><span>{da
 tab_mock, tab_hist = st.tabs([t["tab_mock"], t["tab_history"]])
  
 with tab_mock:
+    # ---- full-page states
+    if ss.problem:
+        state_page(t, ss.problem)
+    elif not ss.questions and PUBLIC and ss.count_started >= PUBLIC_MAX_INTERVIEWS:
+        state_page(t, "limit")
+ 
     # ---- landing + setup
-    if not ss.questions:
+    elif not ss.questions:
         left, right = st.columns([1.05, 1], gap="large")
         left.markdown(
             f'<div class="q"><div class="num">{esc(t["q_mark"])}</div>'
@@ -539,12 +670,13 @@ with tab_mock:
                                             type="password", help=t["api_help"])
                     model = st.text_input(t["model"], value=DEFAULT_MODEL)
             started = st.form_submit_button(t["start"], type="primary", use_container_width=True)
+        if PUBLIC:
+            right.markdown(f'<p class="small">{esc(t["remaining"].format(r=PUBLIC_MAX_INTERVIEWS - ss.count_started, n=PUBLIC_MAX_INTERVIEWS))}</p>',
+                           unsafe_allow_html=True)
         if started:
             cfg = {"role": role, "company": company, "level": level, "type": itype, "count": count, "cv": cv}
             if not api_key:
                 right.warning(t["no_key"])
-            elif PUBLIC and ss.count_started >= PUBLIC_MAX_INTERVIEWS:
-                right.warning(t["limit"].format(n=PUBLIC_MAX_INTERVIEWS))
             else:
                 with right, st.spinner(t["thinking"]):
                     try:
@@ -555,7 +687,7 @@ with tab_mock:
                                   count_started=ss.count_started + 1)
                         st.rerun()
                     except Exception as e:
-                        right.error(t["error"].format(e=e))
+                        handle_error(e, t)
  
     # ---- interview in progress
     elif ss.report is None:
@@ -585,7 +717,7 @@ with tab_mock:
                             ss.answers.append({"question": q["question"], "feedback": fb})
                             st.rerun()
                         except Exception as e:
-                            st.error(t["error"].format(e=e))
+                            handle_error(e, t, during_answer=True)
             if skip:
                 ss.answers.append({"question": q["question"], "skipped": True})
                 st.rerun()
@@ -610,7 +742,7 @@ with tab_mock:
                             })
                             st.rerun()
                         except Exception as e:
-                            st.error(t["error"].format(e=e))
+                            handle_error(e, t)
  
     # ---- final report
     else:
