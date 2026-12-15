@@ -4,7 +4,7 @@
 # report. Works locally or as a public app on Streamlit Community Cloud.
 #
 # Run locally:  python -m streamlit run app.py
-
+ 
 import html as _html
 import json
 import os
@@ -12,16 +12,16 @@ import re
 import uuid
 from datetime import datetime
 from pathlib import Path
-
+ 
 import pandas as pd
 import streamlit as st
 from google import genai
 from google.genai import types
-
+ 
 HISTORY_FILE = Path(__file__).parent / "history.json"
 DEFAULT_MODEL = "gemini-3.6-flash"
 PUBLIC_MAX_INTERVIEWS = 3  # per visitor session, protects the shared free quota
-
+ 
 # ------------------------------------------------------------------ copy ---
 TEXT = {
     "ar": {
@@ -163,7 +163,7 @@ TEXT = {
         "error": "The request didn't go through: {e}. Check the key and model name, then try again.",
     },
 }
-
+ 
 # --------------------------------------------------------------- schemas ---
 QUESTIONS_SCHEMA = {
     "type": "object",
@@ -178,7 +178,7 @@ QUESTIONS_SCHEMA = {
     }}},
     "required": ["questions"],
 }
-
+ 
 FEEDBACK_SCHEMA = {
     "type": "object",
     "properties": {
@@ -198,7 +198,7 @@ FEEDBACK_SCHEMA = {
     "required": ["transcript", "score", "strengths", "improvements",
                  "star", "filler_words", "delivery", "better_answer"],
 }
-
+ 
 REPORT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -209,8 +209,8 @@ REPORT_SCHEMA = {
     },
     "required": ["overall_score", "verdict", "summary", "top_tips"],
 }
-
-
+ 
+ 
 # ------------------------------------------------------------ AI helpers ---
 def ask_gemini(client, model, contents, schema, system):
     """Call Gemini and return parsed JSON that follows `schema`."""
@@ -225,8 +225,8 @@ def ask_gemini(client, model, contents, schema, system):
         ),
     )
     return json.loads(response.text)
-
-
+ 
+ 
 def coach_system(lang_name, cfg) -> str:
     return (
         "You are an experienced, warm but honest interview coach and hiring "
@@ -238,8 +238,8 @@ def coach_system(lang_name, cfg) -> str:
         + f". Level: {cfg['level']}. Interview type: {cfg['type']}."
         + (f"\nCandidate CV summary:\n{cfg['cv']}" if cfg["cv"] else "")
     )
-
-
+ 
+ 
 def generate_questions(client, model, lang_name, cfg) -> list:
     prompt = (
         f"Write {cfg['count']} realistic interview questions in {lang_name}, "
@@ -250,8 +250,8 @@ def generate_questions(client, model, lang_name, cfg) -> list:
     )
     data = ask_gemini(client, model, [prompt], QUESTIONS_SCHEMA, coach_system(lang_name, cfg))
     return data["questions"][: cfg["count"]]
-
-
+ 
+ 
 def evaluate_answer(client, model, lang_name, cfg, question, audio_bytes, mime) -> dict:
     prompt = (
         f"Interview question: {question['question']}\n"
@@ -270,8 +270,8 @@ def evaluate_answer(client, model, lang_name, cfg, question, audio_bytes, mime) 
     )
     contents = [prompt, types.Part.from_bytes(data=audio_bytes, mime_type=mime)]
     return ask_gemini(client, model, contents, FEEDBACK_SCHEMA, coach_system(lang_name, cfg))
-
-
+ 
+ 
 def final_report(client, model, lang_name, cfg, answers) -> dict:
     lines = []
     for i, a in enumerate(answers, 1):
@@ -287,20 +287,20 @@ def final_report(client, model, lang_name, cfg, answers) -> dict:
         "next interview."
     )
     return ask_gemini(client, model, [prompt], REPORT_SCHEMA, coach_system(lang_name, cfg))
-
-
+ 
+ 
 # ---------------------------------------------------------- app plumbing ---
 def secret_key() -> str:
     try:
         return st.secrets.get("GEMINI_API_KEY", "")
     except Exception:  # no secrets file when running locally
         return ""
-
-
+ 
+ 
 PUBLIC_KEY = secret_key()
 PUBLIC = bool(PUBLIC_KEY)  # deployed with a shared key: limits + session-only history
-
-
+ 
+ 
 def load_history() -> list:
     if PUBLIC:
         return st.session_state.setdefault("history", [])
@@ -310,22 +310,22 @@ def load_history() -> list:
         except json.JSONDecodeError:
             return []
     return []
-
-
+ 
+ 
 def add_history(entry: dict) -> None:
     history = load_history()
     history.append(entry)
     if not PUBLIC:
         HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
+ 
+ 
 def clear_history() -> None:
     if PUBLIC:
         st.session_state["history"] = []
     else:
         HISTORY_FILE.unlink(missing_ok=True)
-
-
+ 
+ 
 # ----------------------------------------------------------------- style ---
 CSS = """
 <style>
@@ -346,16 +346,16 @@ CSS = """
 }
 .stApp .main, [data-testid="stMain"]{background:transparent;}
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"]{display:none !important;}
-header[data-testid="stHeader"]{background:transparent;}
+header[data-testid="stHeader"]{display:none !important;}
 .block-container{max-width:1180px; padding:1.4rem clamp(1rem,3vw,2.5rem) 5rem; border-inline-start:2px solid var(--margin);}
 h1,h2,h3,h4,p,li,label{color:var(--ink);}
 .pen, .pen *{font-family:var(--hand) !important; color:var(--pen) !important;}
-
+ 
 .sheet-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
   border-bottom:2px solid var(--ink); padding-bottom:8px; margin:.4rem 0 1.4rem;}
 .sheet-head b{font-weight:800; font-size:1.25rem;}
 .sheet-head span{color:var(--lead); font-size:.9rem;}
-
+ 
 .q{margin:.4rem 0 1.2rem;}
 .q .num{font-family:var(--hand) !important; color:var(--pen); font-size:1.5rem; line-height:1.6; padding-top:.3rem;}
 .q h1{font-weight:800; font-size:clamp(1.55rem,5vw,2.4rem); line-height:1.45; margin:.3rem 0 .6rem; color:var(--ink);}
@@ -369,12 +369,12 @@ h1,h2,h3,h4,p,li,label{color:var(--ink);}
 .tick{position:relative;}
 .tick:after{content:""; position:absolute; left:50%; top:42%; width:6px; height:12px; border:solid var(--pen);
   border-width:0 3px 3px 0; transform:translate(-50%,-50%) rotate(40deg);}
-
+ 
 .lead{font-size:clamp(1rem,2.6vw,1.1rem); line-height:2; color:var(--ink-soft); margin:0 0 1.4rem; max-width:58ch;}
 .howto{margin:0 0 1.2rem; padding-inline-start:1.4em;} .howto li{line-height:32px;} .howto li::marker{font-family:var(--hand); color:var(--pen); font-size:1.2rem;}
 .sec{font-weight:800; font-size:1.1rem; margin:1.8rem 0 .4rem; border-bottom:2px solid var(--ink); display:inline-block;}
 .small{color:var(--lead); font-size:.88rem; line-height:1.8;}
-
+ 
 /* answer marked up in red pen */
 .marked{position:relative; padding-top:.4rem;}
 .grade{float:inline-end; margin:0 0 10px 0; margin-inline-start:16px; width:92px; height:92px; border:3px solid var(--pen);
@@ -398,7 +398,7 @@ h1,h2,h3,h4,p,li,label{color:var(--ink);}
   font-family:var(--hand) !important; color:var(--pen); font-size:1.1rem; background:var(--sheet);}
 .penline{font-family:var(--hand) !important; color:var(--pen); font-size:1.2rem; line-height:1.7; margin:.3rem 0;}
 @media (max-width:640px){ .notes{grid-template-columns:1fr;} .grade{width:78px; height:78px;} .grade b{font-size:2rem;} }
-
+ 
 /* report */
 .stamp{display:inline-block; border:4px double var(--pen); color:var(--pen); padding:10px 18px; border-radius:8px;
   transform:rotate(-4deg); font-weight:800; font-size:clamp(1.15rem,4vw,1.6rem); line-height:1.5; margin:.6rem 0 1rem;
@@ -407,12 +407,12 @@ h1,h2,h3,h4,p,li,label{color:var(--ink);}
 .tips{margin:0; padding-inline-start:1.4em;}
 .tips li{line-height:32px; font-size:1rem;}
 .tips li::marker{font-family:var(--hand); color:var(--pen); font-size:1.2rem;}
-
+ 
 .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:.6rem 0 1rem;}
 .stats div{border:2px solid var(--ink); border-radius:4px; padding:10px 12px; background:var(--sheet);}
 .stats b{display:block; font-size:1.6rem; font-weight:800;}
 .stats span{color:var(--lead); font-size:.85rem;}
-
+ 
 /* widgets */
 .stButton > button, .stFormSubmitButton > button{border-radius:6px; min-height:3rem; font-weight:700;
   border:2px solid var(--ink); background:var(--sheet); color:var(--ink);}
@@ -430,7 +430,7 @@ h1,h2,h3,h4,p,li,label{color:var(--ink);}
 @media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important;}}
 </style>
 """
-
+ 
 RTL_CSS = """
 <style>
 .stApp, .stMarkdown, [data-testid="stForm"], [data-testid="stExpander"],
@@ -438,16 +438,16 @@ RTL_CSS = """
 .stTabs [data-baseweb="tab-list"]{direction:rtl;}
 </style>
 """
-
-
+ 
+ 
 def esc(s) -> str:
     return _html.escape(str(s))
-
-
+ 
+ 
 def put(markup: str) -> None:
     st.markdown(markup, unsafe_allow_html=True)
-
-
+ 
+ 
 def mark_fillers(transcript: str, fillers: list) -> str:
     """Escape the transcript and circle each filler word in it."""
     text = esc(transcript)
@@ -455,8 +455,8 @@ def mark_fillers(transcript: str, fillers: list) -> str:
     for w in words:
         text = re.sub(re.escape(esc(w)), lambda m: f"<mark>{m.group(0)}</mark>", text)
     return text
-
-
+ 
+ 
 def show_feedback(t, fb) -> None:
     score = max(0, min(10, int(fb["score"])))
     lis = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
@@ -468,7 +468,7 @@ def show_feedback(t, fb) -> None:
     note = f'<div class="small">{esc(t["fill_note"])}</div>' if fb["filler_words"] else ""
     put(
         f'<div class="marked"><div class="grade"><div><b>{score}</b><small>{esc(t["of10"])}</small></div></div>'
-        f'<div class="ans"><span class="a">{esc(t["a_mark"])}</span>{mark_fillers(fb["transcript"], fb["filler_words"])}</div>{note}'
+        f'<div class="ans" dir="auto"><span class="a">{esc(t["a_mark"])}</span>{mark_fillers(fb["transcript"], fb["filler_words"])}</div>{note}'
         f'<div class="notes"><div class="good"><h4>{esc(t["strengths"])}</h4><ul>{lis(fb["strengths"])}</ul></div>'
         f'<div class="fix"><h4>{esc(t["improve"])}</h4><ul>{lis(fb["improvements"])}</ul></div></div>'
         f'<div class="star">{star_cells}</div><div class="small">{esc(t["star"])}: {esc(star["note"])}</div>'
@@ -476,28 +476,28 @@ def show_feedback(t, fb) -> None:
     )
     with st.expander(t["better"]):
         st.write(fb["better_answer"])
-
-
+ 
+ 
 def question_card(t, q, i, n) -> None:
     boxes = "".join(
         f'<span class="{"now" if k == i else ""} {"tick" if k < i else ""}"></span>' for k in range(n)
     )
     put(
         f'<div class="q"><div class="num">{esc(t["question"].format(i=i + 1, n=n))}</div>'
-        f'<h1>{esc(q["question"])}</h1><span class="cat">{esc(q["category"])}</span>'
+        f'<h1 dir="auto">{esc(q["question"])}</h1><span class="cat">{esc(q["category"])}</span>'
         f'<div class="note">{esc(t["look_for"])}: {esc(q["what_they_look_for"])}</div>'
         f'<div class="boxes">{boxes}</div></div>'
     )
-
-
+ 
+ 
 # ------------------------------------------------------------------- app ---
 st.set_page_config(page_title="Interview Coach", layout="wide", initial_sidebar_state="collapsed")
-
+ 
 ss = st.session_state
 for k, v in {"questions": [], "idx": 0, "answers": [], "report": None,
              "session_id": None, "interview_lang": None, "count_started": 0}.items():
     ss.setdefault(k, v)
-
+ 
 lang_choice = st.radio("Language", ["العربية", "English"], horizontal=True, label_visibility="collapsed")
 L = "ar" if lang_choice == "العربية" else "en"
 t = TEXT[L]
@@ -505,9 +505,9 @@ put(CSS)
 if L == "ar":
     put(RTL_CSS)
 put(f'<div class="sheet-head" dir="{t["dir"]}"><b>{esc(t["brand"])}</b><span>{datetime.now():%Y/%m/%d}</span></div>')
-
+ 
 tab_mock, tab_hist = st.tabs([t["tab_mock"], t["tab_history"]])
-
+ 
 with tab_mock:
     # ---- landing + setup
     if not ss.questions:
@@ -556,7 +556,7 @@ with tab_mock:
                         st.rerun()
                     except Exception as e:
                         right.error(t["error"].format(e=e))
-
+ 
     # ---- interview in progress
     elif ss.report is None:
         it = TEXT[ss.interview_lang]  # model output stays in the interview's language
@@ -568,7 +568,7 @@ with tab_mock:
         left, right = st.columns([1, 1.15], gap="large")
         with left:
             question_card(t, q, ss.idx, total)
-
+ 
         if len(ss.answers) <= ss.idx:
             with left:
                 audio = st.audio_input(t["record"], key=f"audio_{ss.session_id}_{ss.idx}")
@@ -611,7 +611,7 @@ with tab_mock:
                             st.rerun()
                         except Exception as e:
                             st.error(t["error"].format(e=e))
-
+ 
     # ---- final report
     else:
         r = ss.report
@@ -635,7 +635,7 @@ with tab_mock:
                 with st.expander(f"{i}. {a['question']}  ({label})"):
                     if not a.get("skipped"):
                         show_feedback(t, a["feedback"])
-
+ 
 with tab_hist:
     history = load_history()
     if PUBLIC:
@@ -662,3 +662,4 @@ with tab_hist:
         if st.button(t["delete_all"]):
             clear_history()
             st.rerun()
+ 
