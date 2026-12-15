@@ -1,18 +1,17 @@
-# Interview Coach | مدرب المقابلات
+# Interview Coach
 
 **Practice job interviews out loud and get a hiring manager's feedback on every answer.**
 
-**Live demo:** [nouf-interview-coach.streamlit.app]([https://nouf-interview-coach.streamlit.app)](https://nouf-interview-coach.streamlit.app/) <!-- replace with your real link after deploying -->
+**Live demo:** [nouf-interview-coach.streamlit.app](https://nouf-interview-coach.streamlit.app/)
 
 Interview Coach is an AI agent that runs a realistic mock interview for the role you choose. It asks one question at a time, listens to your spoken answer, and marks it up like an interviewer with a red pen: a score, what worked, what to improve, a STAR check, and your filler words circled. At the end you get a full report and a hiring verdict.
 
-مدرب مقابلات بالذكاء الاصطناعي: تختارين الوظيفة، يسألك سؤال سؤال، تجاوبين بصوتك، ويصحح إجابتك مثل مقابِل حقيقي بالقلم الأحمر. درجة، ونقاط قوة، ووش تحسنين، وكلمات الحشو محوّطة، وتقرير كامل بالنهاية.
 
-![Feedback screen](feedback.png)
+![Feedback screen](en-feedback.png)
 
 | Home | On mobile | Final report |
 |---|---|---|
-| ![](home.png) | ![](feedback-mobile.png) | ![](report-mobile.png) |
+| ![](en-home.png) | ![](en-feedback-mobile.png) | ![](en-report-mobile.png) |
 
 ## What it does
 
@@ -21,7 +20,7 @@ Interview Coach is an AI agent that runs a realistic mock interview for the role
 - **Feedback on every answer**: a score out of 10, strengths, improvements, a STAR structure check, filler words circled in your transcript, notes on delivery and confidence, and a stronger version of your answer that stays true to what you actually said.
 - **Final report**: overall score, a hiring verdict shown as a stamp, a summary and the 3 most useful tips for next time.
 - **Progress tracking**: every interview is saved with a score chart over time.
-- **Bilingual**: full Arabic (RTL) and English. Questions, feedback and suggested answers all follow the chosen language.
+- **Bilingual**: full English and Arabic (right-to-left). Questions, feedback and suggested answers all follow the chosen language.
 - **Responsive**: two columns on laptops, a single flow on phones.
 
 ## How it works
